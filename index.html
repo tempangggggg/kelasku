@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta name="theme-color" content="#182d50">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="apple-touch-icon" href="icon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="apple-mobile-web-app-title" content="KELASKU">
+
+<meta name="description" content="Aplikasi pembelajaran online KELASKU">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELASKU - Aplikasi Pembelajaran Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function() {
+                console.log("KELASKU berhasil diaktifkan");
+            })
+            .catch(function(error) {
+                console.log("Service Worker gagal:", error);
+            });
+    });
+}
+</script>
+
+<body>
+
+<div class="sidebar">
+    <h2>📚 KELASKU</h2>
+    <p>Learning Platform</p>
+
+    <nav>
+        <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+        <button onclick="showPage('kelas',this)">📖 Kelas Saya</button>
+        <button onclick="showPage('tugas',this)">📝 Daftar Tugas</button>
+        <button onclick="showPage('pengumuman',this)">📢 Pengumuman</button>
+    </nav>
+
+    <div class="footer">Sistem Informasi Pembelajaran<br>© 2026 KELASKU</div>
+</div>
+
+<div class="main">
+    <header>
+        <div>
+            <h2 id="judul">Dashboard</h2>
+            <p>Sistem Informasi Pembelajaran Online</p>
+        </div>
+        <span>👤 Mahasiswa</span>
+    </header>
+
+    <section id="dashboard" class="page">
+        <div class="welcome">
+            <h1>Selamat Datang di KELASKU!</h1>
+            <p>Belajar lebih mudah dan terorganisir.</p>
+            <button onclick="showPage('kelas')">Lihat Kelas</button>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Kelas</h3>
+                <h1 id="totalKelas">0</h1>
+            </div>
+            <div class="card">
+                <h3>Total Tugas</h3>
+                <h1 id="totalTugas">0</h1>
+            </div>
+            <div class="card">
+                <h3>Tugas Selesai</h3>
+                <h1 id="totalSelesai">0</h1>
+            </div>
+        </div>
+        <div class="content">
+            <h3>Aktivitas Terbaru</h3>
+            <div id="aktivitas">Belum ada aktivitas.</div>
+        </div>
+    </section>
+
+    <section id="kelas" class="page hidden">
+        <div class="heading">
+            <h2>Kelas Saya</h2>
+            <button onclick="tambahKelas()">+ Buat Kelas</button>
+        </div>
+        <div id="daftarKelas" class="grid"></div>
+    </section>
+
+    <section id="tugas" class="page hidden">
+        <div class="heading">
+            <h2>Daftar Tugas</h2>
+            <button onclick="tambahTugas()">+ Buat Tugas</button>
+        </div>
+        <div id="daftarTugas"></div>
+    </section>
+
+    <section id="pengumuman" class="page hidden">
+        <div class="heading">
+            <h2>Pengumuman</h2>
+            <button onclick="tambahPengumuman()">+ Buat Pengumuman</button>
+        </div>
+        <div id="daftarPengumuman"></div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
